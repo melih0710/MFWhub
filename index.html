@@ -930,6 +930,7 @@
             initTicketUrl();
             initModuleCards();
             initAmbientParticles();
+            if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
             initScrollExperience(initCoreScene());
         });
 
@@ -1724,6 +1725,8 @@
 
         // 5. Hafif İnteraktif Arka Plan Parçacık Ağı (Ambient Particle Network)
         function initAmbientParticles() {
+            const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+            if (lowPower) return;
             const canvas = document.getElementById('ambientCanvas');
             if (!canvas) return;
             const ctx = canvas.getContext('2d');
