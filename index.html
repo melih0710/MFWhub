@@ -199,7 +199,13 @@
         .hero-video { width:112%; height:112%; margin:-6%; display:block; object-fit:contain; filter:contrast(1.12) brightness(.82) saturate(.88); -webkit-mask-image:radial-gradient(ellipse 68% 64% at 50% 50%,#000 48%,transparent 82%); mask-image:radial-gradient(ellipse 68% 64% at 50% 50%,#000 48%,transparent 82%); -webkit-mask-repeat:no-repeat; mask-repeat:no-repeat; mix-blend-mode:lighten; }
         .hero-video-vignette { position:absolute; inset:-2%; pointer-events:none; background:radial-gradient(ellipse at center,transparent 42%,rgba(3,3,5,.42) 74%,rgba(3,3,5,.82) 100%); }
         .video-progress { display:none!important; }
-        @media (max-width:760px) { .hero-video-wrap { top:54%; width:min(94vw,780px); height:min(43vh,420px); } }
+        @media (max-width:760px) {
+            .hero-video-wrap { left:50vw!important; top:58%; width:94vw; height:auto; max-height:40vh; aspect-ratio:16/9; margin:0!important; transform:translate(-50%,-50%)!important; perspective:none; }
+            .hero-video { width:100%; height:100%; margin:0; object-fit:contain; filter:none; mix-blend-mode:normal; }
+            .hero-video-vignette { opacity:.28; }
+            .hub-header,.core-satellite,.module-card,.spotlight-card { backdrop-filter:none; -webkit-backdrop-filter:none; }
+            .noise:after { display:none; }
+        }
         body.hub-intro #coreCanvas,body.hub-intro #modernCore { visibility:hidden!important; }
         .modern-core { position:absolute; z-index:3; left:50%; top:58%; width:min(520px,42vw); aspect-ratio:1; transform:translate(-50%,-50%); pointer-events:none; perspective:900px; }
         .core-ring { position:absolute; inset:18%; border:1px solid rgba(139,255,234,.34); border-radius:50%; transform-style:preserve-3d; box-shadow:0 0 28px rgba(57,217,199,.08),inset 0 0 18px rgba(57,217,199,.05); }
@@ -520,7 +526,7 @@
                 <h1 class="hero-title">Çabasan <span class="text-cyan-200">MFW Hub</span></h1>
                 <p class="hero-sub">İnsan · yetenek · operasyon / tek dijital merkez</p>
                 <div class="hero-video-wrap" id="heroVideoWrap">
-                    <video id="heroVideo" class="hero-video" muted playsinline preload="auto" src="PixVerse_V6_Transition_540P_Static_lockedoff_c.mp4"></video>
+                    <video id="heroVideo" class="hero-video" muted playsinline webkit-playsinline preload="metadata" src="PixVerse_V6_Transition_540P_Static_lockedoff_c.mp4"></video>
                     <div class="hero-video-vignette"></div>
                 </div>
                 <div class="scroll-cue"><span class="wheel"></span> KEŞFETMEK İÇİN KAYDIRIN</div>
@@ -979,6 +985,11 @@
                 document.body.classList.add('no-webgl');
                 return null;
             }
+            const isMobile = window.matchMedia('(max-width:760px), (pointer:coarse)').matches;
+            if (isMobile) {
+                document.body.classList.add('no-webgl');
+                return null;
+            }
             if (!canvas.getContext('webgl2')) {
                 console.warn('WebGL2 kullanılamıyor; metin tabanlı sahne kullanılacak.');
                 document.body.classList.add('no-webgl');
@@ -1241,7 +1252,8 @@
             gsap.registerPlugin(ScrollTrigger);
             const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
             let lenis;
-            if (window.Lenis && !prefersReducedMotion) {
+            const isMobile = window.matchMedia('(max-width:760px), (pointer:coarse)').matches;
+            if (window.Lenis && !prefersReducedMotion && !isMobile) {
                 lenis = new Lenis({ duration: 1.15, smoothWheel: true, wheelMultiplier: .9 });
                 lenis.on('scroll', ScrollTrigger.update);
                 gsap.ticker.add((time) => lenis.raf(time * 1000));
@@ -1288,6 +1300,10 @@
             }, true);
 
             gsap.ticker.add(() => {
+                if (isMobile) {
+                    gsap.set(symScene, { clearProps: 'all' });
+                    return;
+                }
                 const parallaxX = (mouseX - .5) * 8;
                 const parallaxY = (mouseY - .5) * -6;
                 gsap.set(symScene, { scale: 1, x: parallaxX * -1.2, y: 18, rotateX: parallaxY, rotateY: parallaxX });
@@ -1725,7 +1741,7 @@
 
         // 5. Hafif İnteraktif Arka Plan Parçacık Ağı (Ambient Particle Network)
         function initAmbientParticles() {
-            const lowPower = (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
+            const lowPower = window.matchMedia('(max-width:760px), (pointer:coarse)').matches || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 4) || (navigator.deviceMemory && navigator.deviceMemory <= 4);
             if (lowPower) return;
             const canvas = document.getElementById('ambientCanvas');
             if (!canvas) return;
