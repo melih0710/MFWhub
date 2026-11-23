@@ -534,7 +534,6 @@
                 <p class="hero-sub">İnsan · yetenek · operasyon / tek dijital merkez</p>
                 <div class="hero-video-wrap" id="heroVideoWrap">
                     <video id="heroVideo" class="hero-video" muted playsinline webkit-playsinline preload="metadata" src="PixVerse_V6_Transition_540P_Static_lockedoff_c.mp4"></video>
-                    <button class="mobile-video-toggle" id="mobileVideoToggle" type="button" aria-label="Videoyu oynat"></button>
                     <div class="hero-video-vignette"></div>
                 </div>
                 <div class="scroll-cue"><span class="wheel"></span> KEŞFETMEK İÇİN KAYDIRIN</div>
@@ -1277,6 +1276,13 @@
 
             const symVideo = document.getElementById('heroVideo');
             const symScene = document.getElementById('heroVideoWrap');
+            const isMobileVideoMode = window.matchMedia('(max-width:760px), (pointer:coarse)').matches;
+            if (symVideo && isMobileVideoMode) {
+                symVideo.setAttribute('controls', 'controls');
+                symVideo.setAttribute('controlsList', 'nodownload');
+                symVideo.style.zIndex = '1000';
+                symVideo.style.pointerEvents = 'auto';
+            }
             let mouseX = .5;
             let mouseY = .5;
             let touchStartY = 0;
@@ -1320,6 +1326,10 @@
             });
 
             const mobileVideoToggle = document.getElementById('mobileVideoToggle');
+            if (!isMobileVideoMode) {
+                symVideo?.removeAttribute('controls');
+                symVideo?.removeAttribute('controlsList');
+            }
             function toggleHeroVideo() {
                 if (!symVideo) return;
                 if (symVideo.readyState < 2) {
@@ -1340,21 +1350,25 @@
                 }
             }
 
-            mobileVideoToggle?.addEventListener('click', event => {
-                event.preventDefault();
-                event.stopPropagation();
-                toggleHeroVideo();
-            });
+            if (!isMobileVideoMode) {
+                mobileVideoToggle?.addEventListener('click', event => {
+                    event.preventEvent();
+                    event.stopPropagation();
+                    toggleHeroVideo();
+                });
+            }
 
             symVideo?.addEventListener('play', () => mobileVideoToggle?.classList.add('playing'));
             symVideo?.addEventListener('pause', () => mobileVideoToggle?.classList.remove('playing'));
 
-            document.addEventListener('keydown', event => {
-                if (event.code !== 'Space' || event.repeat) return;
-                event.preventDefault();
-                event.stopImmediatePropagation();
-                toggleHeroVideo();
-            }, true);
+            if (!isMobileVideoMode) {
+                document.addEventListener('keydown', event => {
+                    if (event.code !== 'Space' || event.repeat) return;
+                    event.preventDefault();
+                    event.stopImmediatePropagation();
+                    toggleHeroVideo();
+                }, true);
+            }
 
             if (!isMobile) {
                 gsap.ticker.add(() => {
