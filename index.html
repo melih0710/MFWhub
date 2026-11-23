@@ -201,9 +201,14 @@
         .hero-video { width:100%; height:100%; margin:0; display:block; object-fit:contain; filter:none; -webkit-mask-image:none; mask-image:none; mix-blend-mode:normal; background:#030305; opacity:1; }
         .hero-video-vignette { position:absolute; inset:-2%; pointer-events:none; background:transparent; }
         .video-progress { display:none!important; }
+        .mobile-video-toggle { display:none; }
         @media (max-width:760px) {
-            .hero-video-wrap { left:50vw!important; top:58%; width:94vw; height:auto; max-height:40vh; aspect-ratio:16/9; margin:0!important; transform:translate(-50%,-50%)!important; perspective:none; }
-            .hero-video { width:100%; height:100%; margin:0; object-fit:contain; filter:none; mix-blend-mode:normal; }
+            .hero-copy { z-index:31!important; }
+            .hero-video-wrap { left:50vw!important; top:58%; width:94vw; height:auto; max-height:40vh; aspect-ratio:16/9; margin:0!important; transform:translate(-50%,-50%)!important; perspective:none; pointer-events:auto!important; z-index:999!important; }
+            .hero-video { width:100%; height:100%; margin:0; object-fit:contain; filter:none; mix-blend-mode:normal; pointer-events:auto; }
+            .mobile-video-toggle { position:absolute; z-index:999; left:50%; top:50%; width:58px; height:58px; display:grid; place-items:center; border:1px solid rgba(255,255,255,.38); border-radius:50%; transform:translate(-50%,-50%); background:rgba(3,3,5,.72); color:#fff; box-shadow:0 10px 28px rgba(0,0,0,.48); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); pointer-events:auto; }
+            .mobile-video-toggle:before { content:""; width:0; height:0; margin-left:4px; border-top:9px solid transparent; border-bottom:9px solid transparent; border-left:14px solid #fff; }
+            .mobile-video-toggle.playing:before { width:14px; height:16px; margin:0; border:0; background:linear-gradient(90deg,#fff 0 36%,transparent 36% 64%,#fff 64% 100%); }
             .hero-video-vignette { opacity:.28; }
             .hub-header,.core-satellite,.module-card,.spotlight-card { backdrop-filter:none; -webkit-backdrop-filter:none; }
             .noise:after { display:none; }
@@ -529,6 +534,7 @@
                 <p class="hero-sub">İnsan · yetenek · operasyon / tek dijital merkez</p>
                 <div class="hero-video-wrap" id="heroVideoWrap">
                     <video id="heroVideo" class="hero-video" muted playsinline webkit-playsinline preload="metadata" src="PixVerse_V6_Transition_540P_Static_lockedoff_c.mp4"></video>
+                    <button class="mobile-video-toggle" id="mobileVideoToggle" type="button" aria-label="Videoyu oynat"></button>
                     <div class="hero-video-vignette"></div>
                 </div>
                 <div class="scroll-cue"><span class="wheel"></span> KEŞFETMEK İÇİN KAYDIRIN</div>
@@ -1313,18 +1319,41 @@
                 }
             });
 
+            const mobileVideoToggle = document.getElementById('mobileVideoToggle');
+            function toggleHeroVideo() {
+                if (!symVideo) return;
+                if (symVideo.readyState < 2) {
+                    symVideo.load();
+                    symVideo.addEventListener('canplay', () => toggleHeroVideo(), { once: true });
+                    return;
+                }
+                if (symVideo.paused) {
+                    symVideo.currentTime = symVideo.currentTime >= symVideo.duration - .04 ? 0 : symVideo.currentTime;
+                    symVideo.play().then(() => {
+                        mobileVideoToggle?.classList.add('playing');
+                        mobileVideoToggle?.setAttribute('aria-label', 'Videoyu durdur');
+                    }).catch(() => {});
+                } else {
+                    symVideo.pause();
+                    mobileVideoToggle?.classList.remove('playing');
+                    mobileVideoToggle?.setAttribute('aria-label', 'Videoyu oynat');
+                }
+            }
+
+            mobileVideoToggle?.addEventListener('click', event => {
+                event.preventDefault();
+                event.stopPropagation();
+                toggleHeroVideo();
+            });
+
+            symVideo?.addEventListener('play', () => mobileVideoToggle?.classList.add('playing'));
+            symVideo?.addEventListener('pause', () => mobileVideoToggle?.classList.remove('playing'));
+
             document.addEventListener('keydown', event => {
                 if (event.code !== 'Space' || event.repeat) return;
                 event.preventDefault();
                 event.stopImmediatePropagation();
-                if (!symVideo) return;
-                if (symVideo.readyState < 2) return;
-                if (symVideo.paused) {
-                    symVideo.currentTime = symVideo.currentTime >= symVideo.duration - .04 ? 0 : symVideo.currentTime;
-                    symVideo.play().then(() => {}).catch(() => {});
-                } else {
-                    symVideo.pause();
-                }
+                toggleHeroVideo();
             }, true);
 
             if (!isMobile) {
