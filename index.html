@@ -239,12 +239,13 @@
         .wheel:after { content:""; position:absolute; width:2px; height:5px; background:#fff; top:5px; left:7px; animation:wheel 1.4s infinite; }
         @keyframes wheel { to { transform:translateY(8px); opacity:0; } }
         .module-row { position:absolute; z-index:8; width:min(1120px,90vw); left:50%; top:52%; transform:translate(-50%,-50%); display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; transform-style:preserve-3d; perspective:1200px; }
-        .module-card { --accent:#818cf8; --wash:#818cf820; position:relative; min-height:370px; overflow:hidden; border:1px solid #ffffff19; border-radius:10px; padding:24px; background:linear-gradient(145deg,#14161dcc,#090a0df2); backdrop-filter:blur(18px); box-shadow:0 28px 80px #0008; transform-style:preserve-3d; will-change:transform; cursor:pointer; transition:border-color .25s ease, box-shadow .25s ease; }
+        .module-card { --accent:#818cf8; --wash:#818cf820; position:relative; min-height:370px; overflow:hidden; border:1px solid #ffffff19; border-radius:10px; padding:24px; background:linear-gradient(145deg,#14161dcc,#090a0df2); backdrop-filter:blur(18px); box-shadow:0 28px 80px #0008; transform-style:preserve-3d; will-change:transform; cursor:default; transition:border-color .25s ease, box-shadow .25s ease; }
         .module-card:hover { border-color:color-mix(in srgb,var(--accent),transparent 30%); box-shadow:0 28px 90px #000b,0 0 40px var(--wash); }
         .module-card:before { content:""; position:absolute; inset:0; pointer-events:none; opacity:0; background:radial-gradient(420px circle at var(--mx,50%) var(--my,50%),var(--wash),transparent 48%); transition:opacity .25s; }
         .module-card:hover:before { opacity:1; }
         .module-card > * { position:relative; z-index:1; }
         .module-top { display:flex; justify-content:space-between; align-items:center; color:var(--accent); font:10px 'JetBrains Mono',monospace; }
+        .module-top .module-state { color:#facc75; text-align:right; }
         .module-preview { height:140px; margin:22px 0 20px; border:1px solid #ffffff18; border-radius:5px; background:linear-gradient(145deg,var(--wash),#090a0d 72%); position:relative; overflow:hidden; padding:12px; box-shadow:inset 0 1px 0 #ffffff0c; }
         .preview-head { display:flex; align-items:center; justify-content:space-between; color:#e5e7eb; font:9px 'JetBrains Mono',monospace; }
         .preview-head small { color:var(--accent); font-size:8px; }
@@ -259,6 +260,11 @@
         .module-card h2 { font-size:18px; line-height:1.3; font-weight:700; }
         .module-card p { margin-top:8px; color:#9ca3af; font-size:12px; line-height:1.6; }
         .module-open { display:flex; justify-content:space-between; align-items:center; margin-top:18px; border-top:1px solid #ffffff12; padding-top:14px; color:#e5e7eb; font:10px 'JetBrains Mono',monospace; }
+        .module-open > span:first-child { min-width:0; overflow-wrap:anywhere; }
+        .module-open > span:last-child { flex:none; }
+        a.module-open:hover { color:#fff; }
+        a.module-open:focus-visible { outline:2px solid var(--accent); outline-offset:4px; }
+        .module-open #ticketStatusLabel { display:block; margin-top:4px; color:#facc75; font-size:8px; line-height:1.4; }
         .module-settings { color:#a7f3d0; border:1px solid #34d39955; padding:6px 8px; border-radius:4px; background:#10b98112; }
         .scene-caption { position:absolute; z-index:5; left:48px; top:90px; font:10px 'JetBrains Mono',monospace; color:#9ca3af; text-transform:uppercase; }
         .scene-caption strong { display:block; margin-top:10px; color:#f8fafc; font:600 clamp(20px,2.4vw,32px) 'Plus Jakarta Sans',sans-serif; }
@@ -398,6 +404,15 @@
             .engine-core-index { font-size:6px; }
             .engine-core strong { font-size:10px; }
             .engine-core small { font-size:5px; }
+            .module-open #ticketStatusLabel { font-size:6px; }
+        }
+        @media (max-width:380px) {
+            .hub-header > div { gap:6px; }
+            .brand-mark { width:28px; height:28px; }
+            .brand-name { font-size:12px; }
+            .brand-product { font-size:6px; }
+            .timeline-track { width:14vw; min-width:38px; }
+            .language-switch button { min-width:36px; }
         }
         @media (max-width:760px) and (max-height:680px) {
             #sceneStage { min-height:100svh; }
@@ -544,7 +559,7 @@
                     <div class="story-layer"><span>LAYER 01 / DİJİTAL DÖNÜŞÜM</span><h3>Başvurudan karara, tek kayıt</h3><p>Özgeçmiş ve formlar dijital aday dosyasında.</p></div>
                     <div class="story-layer"><span>LAYER 02 / KARAR HİYERARŞİSİ</span><h3>İK → Şef → Müdür → İK</h3><p>Gerekçeli kararlar rol bazlı ve zincirleme ilerler.</p></div>
                     <div class="story-layer"><span>LAYER 03 / ADAY DENEYİMİ</span><h3>Kriter, görüşme, durum</h3><p>Standart değerlendirme ve izinli web bildirimleri.</p></div>
-                    <div class="story-layer"><span>LAYER 04 / GÜVENLİK</span><h3>RBAC · reCAPTCHA · veri yaşam döngüsü</h3><p>730 gün önerisi kurum politikası ve hukukla teyit edilmeli.</p></div>
+                    <div class="story-layer"><span>LAYER 04 / GÜVENLİK</span><h3>RBAC · reCAPTCHA · veri yaşam döngüsü</h3><p>Erişim ve saklama süreleri kurum politikalarına göre belirlenir.</p></div>
                 </div>
                 <span class="story-index">01</span>
             </article>
@@ -567,26 +582,26 @@
                 <span class="story-index">03</span>
             </article>
             <div class="module-row" id="moduleRow">
-                <article class="module-card" style="--accent:#a5a4ff;--wash:#716cff24" onclick="openPortal('https://mulakatlar.vercel.app/', event)" tabindex="0" role="link" aria-label="Mülakat Yönetim Sistemi">
-                    <div class="module-top"><span>MODULE / 01</span><span>● BULUT</span></div>
+                <article class="module-card" style="--accent:#a5a4ff;--wash:#716cff24">
+                    <div class="module-top"><span>MODULE / 01</span><span class="module-state">○ BULUT · ERİŞİM TEST EDİLMEDİ</span></div>
                     <div class="module-preview">
                         <div class="preview-head"><span>YETENEK MASASI</span><small>DURUM AKIŞI</small></div>
                         <div class="preview-kpis"><div class="preview-kpi"><b>ADAY</b><span>BAŞVURU</span></div><div class="preview-kpi"><b>İK</b><span>ÖN ELEME</span></div><div class="preview-kpi"><b>ONAY</b><span>SONUÇ</span></div></div>
                         <div class="preview-list"><div class="preview-row"><i class="preview-avatar"></i> Teknik görüşme <em>BÖLÜM ŞEFİ</em></div><div class="preview-row"><i class="preview-avatar"></i> Nihai değerlendirme <em>İK</em></div></div>
                     </div>
                     <div><h2>Mülakat Yönetim Sistemi</h2><p>Aday değerlendirme ve İK süreçleri için merkezi yönetim.</p></div>
-                    <div class="module-open"><span>SİSTEME GİRİŞ</span><span>↗</span></div>
+                    <a class="module-open" href="https://mulakatlar.vercel.app/" target="_blank" rel="noopener noreferrer"><span>SİSTEME GİRİŞ</span><span aria-hidden="true">↗</span></a>
                 </article>
-                <article class="module-card" style="--accent:#67e8f9;--wash:#06b6d424" onclick="openPortal('https://cabastaj.vercel.app/', event)" tabindex="0" role="link" aria-label="Çabastaj Portalı">
-                    <div class="module-top"><span>MODULE / 02</span><span>● BULUT</span></div>
+                <article class="module-card" style="--accent:#67e8f9;--wash:#06b6d424">
+                    <div class="module-top"><span>MODULE / 02</span><span class="module-state">○ BULUT · ERİŞİM TEST EDİLMEDİ</span></div>
                     <div class="module-preview cabastaj-preview">
-                        <div class="preview-head"><span>ÇABAStaj / STAJYER PORTALI</span><small>GÜVENLI OTURUM</small></div>
+                        <div class="preview-head"><span>ÇABAStaj / STAJYER PORTALI</span><small>GÜVENLİ OTURUM</small></div>
                         <div class="cabastaj-dashboard"><div class="dash-day"><span>BUGÜN</span><strong>Staj günü kaydı</strong><small>Öğrenme · gözlem · görev</small></div><div class="dash-status"><i></i><span>ROL TABANLI ERİŞİM</span></div></div>
                     </div>
                     <div><h2>ÇabaStaj Portalı</h2><p>Oryantasyon, staj günlükleri, geri bildirim ve tek kullanımlık stajyer kodu.</p></div>
-                    <div class="module-open"><span>HTML · CSS · JS · SUPABASE · RLS</span><span>↗</span></div>
+                    <a class="module-open" href="https://cabastaj.vercel.app/" target="_blank" rel="noopener noreferrer"><span>PORTALI AÇ</span><span aria-hidden="true">↗</span></a>
                 </article>
-                <article id="ticketCard" class="module-card" style="--accent:#6ee7b7;--wash:#10b98124" onclick="openTicketSystem(event)" tabindex="0" role="link" aria-label="GLPI IT Ticket Sistemi">
+                <article id="ticketCard" class="module-card" style="--accent:#6ee7b7;--wash:#10b98124">
                     <div class="module-top"><span>MODULE / 03</span><button class="module-settings" type="button" onclick="openServerModal(event)">IP / PORT AYARLA</button></div>
                     <div class="module-preview">
                         <div class="preview-head"><span>DESTEK MERKEZİ</span><small>YEREL AĞ</small></div>
@@ -594,8 +609,7 @@
                         <div class="preview-list"><div class="preview-row"><i class="preview-avatar"></i> Makine bakım / arıza <em>ÖNCELİK</em></div><div class="preview-row"><i class="preview-avatar"></i> Bilgi işlem / erişim <em>TALEP</em></div></div>
                     </div>
                     <div><h2>GLPI &amp; IT Ticket</h2><p>Fabrika içi teknik destek ve arıza takip sistemi.</p></div>
-                    <div class="module-open"><span id="ticketUrlBadge">http://localhost/glpi</span><span>↗</span></div>
-                    <a id="ticketCtaLink" href="http://localhost/glpi" target="_blank" rel="noopener noreferrer" class="hidden" onclick="event.stopPropagation()">Sisteme giriş</a>
+                    <a id="ticketCtaLink" class="module-open" href="http://localhost/glpi" target="_blank" rel="noopener noreferrer"><span><span id="ticketUrlBadge">http://localhost/glpi</span><small id="ticketStatusLabel" aria-live="polite">Bağlantı durumu doğrulanmadı</small></span><span aria-hidden="true">↗</span></a>
                 </article>
             </div>
             <div id="bottomScrollLabel" class="absolute bottom-7 left-7 z-10 hidden sm:block font-mono text-[9px] text-slate-500">SCROLL TO EXPLORE / 2026</div>
@@ -626,7 +640,7 @@
     <div id="serverConfigModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm transition-opacity" role="dialog" aria-modal="true" aria-labelledby="serverConfigTitle" aria-describedby="serverConfigDescription">
         <div 
             onclick="event.stopPropagation()"
-            class="w-full max-w-md rounded-3xl bg-[#0d0f16] border border-white/15 p-6 sm:p-7 shadow-2xl shadow-emerald-950/40 transform transition-all"
+            class="w-full max-w-md max-h-[calc(100vh-2rem)] overflow-y-auto rounded-3xl bg-[#0d0f16] border border-white/15 p-6 sm:p-7 shadow-2xl shadow-emerald-950/40 transform transition-all"
         >
             <div class="flex items-center justify-between mb-5">
                 <div class="flex items-center gap-3">
@@ -655,6 +669,7 @@
             <p class="text-xs sm:text-sm text-slate-300 leading-relaxed mb-4">
                 <span id="serverConfigDescription">Fabrika yerel ağındaki Ticket sunucusunun IP veya localhost adresini tanımlayın. Kaydedilen adres bu tarayıcıda hatırlanacaktır.</span>
             </p>
+            <p id="ticketNetworkNotice" class="text-xs text-amber-200/80 leading-relaxed mb-4" role="note">Yerel IP adresleri fabrika ağı gerektirir. localhost yalnızca bu cihazı gösterir. Bağlantı bu sayfadan doğrulanamaz; HTTPS Hub üzerinden HTTP sunucuya geçiş şifrelenmez ve güvenlik uyarısı gösterebilir.</p>
 
             <!-- Hızlı Ön Tanımlı Seçenekler -->
             <div class="flex flex-wrap gap-2 mb-4">
@@ -669,7 +684,7 @@
                 </button>
             </div>
 
-            <form onsubmit="saveServerUrl(event)" class="space-y-4">
+            <form onsubmit="saveServerUrl(event)" class="space-y-4" novalidate>
                 <div>
                     <label for="serverUrlInput" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">
                         Sunucu URL Adresi
@@ -679,6 +694,8 @@
                             id="serverUrlInput" 
                             type="text" 
                             required
+                            inputmode="url"
+                            autocomplete="url"
                             placeholder="http://192.168.1.x/glpi"
                             class="w-full px-4 py-3 rounded-xl bg-black/50 border border-white/15 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-500/20 text-sm font-mono text-white placeholder-slate-500 outline-none transition-all"
                         />
@@ -695,15 +712,25 @@
                     </div>
                 </div>
 
-                <div class="flex items-center justify-end gap-3 pt-2">
+                <div class="flex flex-wrap items-center justify-end gap-3 pt-2">
                     <button 
+                        id="serverConfigCancel"
                         type="button" 
                         onclick="closeServerModal()" 
                         class="px-4 py-2.5 rounded-xl text-sm font-medium text-slate-300 hover:text-white bg-white/[0.05] hover:bg-white/[0.1] transition-colors"
                     >
                         İptal
                     </button>
+                    <button
+                        id="serverConfigReset"
+                        type="button"
+                        onclick="resetServerUrl()"
+                        class="px-4 py-2.5 rounded-xl text-sm font-medium text-amber-200 hover:text-white bg-amber-500/10 hover:bg-amber-500/20 transition-colors"
+                    >
+                        Varsayılana dön
+                    </button>
                     <button 
+                        id="serverConfigSave"
                         type="submit" 
                         class="px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 shadow-lg shadow-emerald-600/25 transition-all"
                     >
@@ -737,10 +764,10 @@
         // Sayfa Yüklendiğinde Kayıtlı Sunucu Adresini Getir ve Canvas Başlat
         const translations = {
             tr: {
-                documentTitle: 'MFW Hub • Çabasan Sistemleri', homeLabel: 'Çabasan MFW Hub ana sayfa', languageLabel: 'Dil seçimi', headerStatus: 'MFW HUB HAZIR', navLabel: 'Sahne navigasyonu', sceneLabel: 'MFW Hub sistem mimarisi', liveSystem: 'CANLI SİSTEM',
+                documentTitle: 'MFW Hub • Çabasan Sistemleri', homeLabel: 'Çabasan MFW Hub ana sayfa', logoAlt: 'Çabasan logosu', languageLabel: 'Dil seçimi', headerStatus: 'MFW HUB HAZIR', navLabel: 'Sahne navigasyonu', sceneLabel: 'MFW Hub sistem mimarisi', liveSystem: 'CANLI SİSTEM',
                 stageNames: ['ÇEKİRDEK','MÜLAKATLAR','ÇABASTAJ','GLPI TICKET','KONTROL MERKEZİ'],
-                sceneKickers: ['MFW / OPERASYONEL EKOSİSTEM','PROJE 01 / İNSAN VE YETENEK','PROJE 02 / YETENEK GELİŞİMİ','PROJE 03 / FABRİKA DESTEK MASASI','MFW HUB / KONTROL MERKEZİ'],
-                sceneTitles: ['Kağıtsız fabrika.<br>Sıfır gecikme.','İşe alımda<br>kağıtsız karar.','Genç yetenek,<br>tek gelişim yolu.','Unutulan işe son.<br>Tek tıkla kayıt.','Tek merkez.<br>Üç canlı sistem.'],
+                sceneKickers: ['MFW / OPERASYONEL EKOSİSTEM','PROJE 01 / İNSAN VE YETENEK','PROJE 02 / YETENEK GELİŞİMİ','PROJE 03 / FABRİKA DESTEK MASASI','MFW HUB / MODÜL ERİŞİMİ'],
+                sceneTitles: ['Kağıtsız fabrika.<br>Sıfır gecikme.','İşe alımda<br>kağıtsız karar.','Genç yetenek,<br>tek gelişim yolu.','Unutulan işe son.<br>Tek tıkla kayıt.','Tek merkez.<br>Üç modüle doğrudan erişim.'],
                 watermark: 'İNSAN · YETENEK · OPERASYON', heroTitle: 'Çabasan MFW Hub', heroSub: 'İnsan · yetenek · operasyon / tek dijital merkez', explore: 'KEŞFETMEK İÇİN KAYDIRIN',
                 satellites: [['01 / İNSAN','MÜLAKAT'],['02 / YETENEK','ÇABASTAJ'],['03 / OPERASYON','GLPI DESTEK']],
                 systems: {
@@ -749,26 +776,27 @@
                     glpi: { title: 'TALEP AĞI', steps: ['01 / KAYIT','02 / SLA','03 / EKİP','04 / ÇÖZÜM'], nodes: ['KAYIT','ÖNCELİK','EKİP','ÇÖZÜM'] }
                 },
                 projects: {
-                    hiring: { code: 'PROJE 01 / İNSAN VE YETENEK', title: 'İşe alımda<br><span>kağıtsız karar.</span>', text: 'Aday başvurusundan İK, bölüm şefi ve müdür onayına; her adım izlenebilir bir dijital akışta.', noteLead: '0%', note: 'KAĞIT · STANDART PUANLAMA · ROL BAZLI ONAY', cta: 'MÜLAKAT PORTALINI AÇ', layers: [['KATMAN 01 / DİJİTAL DÖNÜŞÜM','Başvurudan karara, tek kayıt','Özgeçmiş ve formlar dijital aday dosyasında.'],['KATMAN 02 / KARAR HİYERARŞİSİ','İK → Şef → Müdür → İK','Gerekçeli kararlar rol bazlı ve zincirleme ilerler.'],['KATMAN 03 / ADAY DENEYİMİ','Kriter, görüşme, durum','Standart değerlendirme ve izinli web bildirimleri.'],['KATMAN 04 / GÜVENLİK','RBAC · reCAPTCHA · veri yaşam döngüsü','730 gün önerisi kurum politikası ve hukukla teyit edilmeli.']] },
+                    hiring: { code: 'PROJE 01 / İNSAN VE YETENEK', title: 'İşe alımda<br><span>kağıtsız karar.</span>', text: 'Aday başvurusundan İK, bölüm şefi ve müdür onayına; her adım izlenebilir bir dijital akışta.', noteLead: '0%', note: 'KAĞIT · STANDART PUANLAMA · ROL BAZLI ONAY', cta: 'MÜLAKAT PORTALINI AÇ', layers: [['KATMAN 01 / DİJİTAL DÖNÜŞÜM','Başvurudan karara, tek kayıt','Özgeçmiş ve formlar dijital aday dosyasında.'],['KATMAN 02 / KARAR HİYERARŞİSİ','İK → Şef → Müdür → İK','Gerekçeli kararlar rol bazlı ve zincirleme ilerler.'],['KATMAN 03 / ADAY DENEYİMİ','Kriter, görüşme, durum','Standart değerlendirme ve izinli web bildirimleri.'],['KATMAN 04 / GÜVENLİK','RBAC · reCAPTCHA · veri yaşam döngüsü','Erişim ve saklama süreleri kurum politikalarına göre belirlenir.']] },
                     intern: { code: 'PROJE 02 / STAJYER GELİŞİMİ', title: 'Staj deneyimini<br><span>teknolojiyle geleceğe taşı.</span>', text: 'Çabasan Tekstil stajyerleri için geliştirilmiş, staja başlangıçtan günlük kaydına kadar tüm süreçleri tek çatı altında toplayan güvenli bir dijital portal.', noteLead: '3 ADIM', note: 'BAŞLA · ÖĞREN · GELİŞ', cta: 'ÇABASTAJ PORTALINI AÇ', layers: [['KATMAN 01 / DİJİTAL ORYANTASYON','Gelişim yolculuğu','Staja başlangıç, fabrika tanıtımı ve başlangıç rehberleri.'],['KATMAN 02 / ÖĞRENME VE GERİ BİLDİRİM','Staj günlükleri','Günlük kayıtları oluştur ve sorumlu geri bildirimlerini takip et.'],['KATMAN 03 / GÜVENLİ ERİŞİM','Kod doğrulama ve yetkilendirme','Onaylı tek kullanımlık kodlarla kontrollü stajyer erişimi.']] },
                     glpi: { code: 'PROJE 03 / FABRİKA DESTEK MASASI', title: 'Unutulan işe son.<br><span>Tek tıkla kayıt.</span>', text: 'Bakım, İK, muhasebe, planlama, pazarlama, BT ve güvenlik talepleri tek merkezde izlenir.', noteLead: 'GLPI', note: 'ÖNCELİK · SLA · UÇTAN UCA İZLENEBİLİRLİK', cta: 'SUNUCU BAĞLANTISI / IP AYARLA', layers: [['KATMAN 01 / TALEP AĞI','Departmanlar tek akışta','Makine bakımından bilgi işlem ve güvenliğe.'],['KATMAN 02 / SLA VE TELEMETRİ','Sorumlu · aşama · müdahale','Parça, yanıt ve çözüm adımları kayıtta.'],['KATMAN 03 / YÖNETİM RAPORU','Kritik hat önceliği','Kronik sorunlar ve kök neden görünürlüğü.']] }
                 },
                 modules: [
-                    { aria: 'Mülakat Yönetim Sistemi', meta: 'MODÜL / 01', badge: '● BULUT', preview: ['YETENEK MASASI','DURUM AKIŞI'], kpis: [['ADAY','BAŞVURU'],['İK','ÖN ELEME'],['ONAY','SONUÇ']], rows: [['Teknik görüşme','BÖLÜM ŞEFİ'],['Nihai değerlendirme','İK']], title: 'Mülakat Yönetim Sistemi', text: 'Aday değerlendirme ve İK süreçleri için merkezi yönetim.', action: 'SİSTEME GİRİŞ' },
-                    { aria: 'Çabastaj Portalı', meta: 'MODÜL / 02', badge: '● BULUT', preview: ['ÇABAStaj / STAJYER PORTALI','GÜVENLİ OTURUM'], day: ['BUGÜN','Staj günü kaydı','Öğrenme · gözlem · görev'], role: 'ROL TABANLI ERİŞİM', title: 'ÇabaStaj Portalı', text: 'Oryantasyon, staj günlükleri, geri bildirim ve tek kullanımlık stajyer kodu.', action: 'HTML · CSS · JS · SUPABASE · RLS' },
+                    { aria: 'Mülakat Yönetim Sistemi', meta: 'MODÜL / 01', badge: '○ BULUT · ERİŞİM TEST EDİLMEDİ', preview: ['YETENEK MASASI','DURUM AKIŞI'], kpis: [['ADAY','BAŞVURU'],['İK','ÖN ELEME'],['ONAY','SONUÇ']], rows: [['Teknik görüşme','BÖLÜM ŞEFİ'],['Nihai değerlendirme','İK']], title: 'Mülakat Yönetim Sistemi', text: 'Aday değerlendirme ve İK süreçleri için merkezi yönetim.', action: 'SİSTEME GİRİŞ' },
+                    { aria: 'ÇabaStaj Portalı', meta: 'MODÜL / 02', badge: '○ BULUT · ERİŞİM TEST EDİLMEDİ', preview: ['ÇABAStaj / STAJYER PORTALI','GÜVENLİ OTURUM'], day: ['BUGÜN','Staj günü kaydı','Öğrenme · gözlem · görev'], role: 'ROL TABANLI ERİŞİM', title: 'ÇabaStaj Portalı', text: 'Oryantasyon, staj günlükleri, geri bildirim ve tek kullanımlık stajyer kodu.', action: 'PORTALI AÇ' },
                     { aria: 'GLPI BT Destek Sistemi', meta: 'MODÜL / 03', settings: 'IP / PORT AYARLA', preview: ['DESTEK MERKEZİ','YEREL AĞ'], kpis: [['AÇIK','TALEP'],['ATANMIŞ','SORUMLU'],['KRİTİK','ÖNCELİK']], rows: [['Makine bakım / arıza','ÖNCELİK'],['Bilgi işlem / erişim','TALEP']], title: 'GLPI ve BT Destek', text: 'Fabrika içi teknik destek ve arıza takip sistemi.' }
                 ],
                 bottomLeft: 'KEŞFETMEK İÇİN KAYDIRIN / 2026', bottomRight: 'TASARIM VE MÜHENDİSLİK / MELIHFORWIN', ticketEntry: 'Sisteme giriş',
                 footerLead: '© 2026', footerCompany: 'Çabasan', footerCredit: 'Tasarlayan ve geliştiren', footerStatus: 'MFW Hub sayfası hazır',
-                modal: { title: 'Yerel Sunucu Bağlantısı', subtitle: 'BT Destek / GLPI Intranet Adresi', description: 'Fabrika yerel ağındaki destek sunucusunun IP veya localhost adresini girin. Kaydedilen adres bu tarayıcıda saklanır.', urlLabel: 'Sunucu URL Adresi', placeholder: 'http://192.168.1.x/glpi', copyTitle: 'Adresi kopyala', close: 'Pencereyi kapat', cancel: 'İptal', save: 'Kaydet ve uygula' },
-                toast: { idle: 'Sunucu adresi başarıyla güncellendi.', invalid: 'Geçerli bir HTTP(S) sunucu adresi girin.', storage: 'Adres kaydedilemedi. Tarayıcı depolama iznini kontrol edin.', saved: 'Destek sunucusu güncellendi: {url}', copied: 'Sunucu adresi panoya kopyalandı.', copyFailed: 'Kopyalama işlemi başarısız oldu.' },
-                validation: { invalidUrl: 'HTTP veya HTTPS kullanan geçerli bir sunucu adresi girin.' }
+                modal: { title: 'Yerel Sunucu Bağlantısı', subtitle: 'BT Destek / GLPI Intranet Adresi', description: 'Fabrika yerel ağındaki destek sunucusunun IP veya localhost adresini girin. Kaydedilen adres bu tarayıcıda saklanır.', networkNotice: 'Yerel IP adresleri fabrika ağı gerektirir. localhost yalnızca bu cihazı gösterir. Bağlantı bu sayfadan doğrulanamaz; HTTPS Hub üzerinden HTTP sunucuya geçiş şifrelenmez ve güvenlik uyarısı gösterebilir.', urlLabel: 'Sunucu URL Adresi', placeholder: 'http://192.168.1.x/glpi', copyTitle: 'Adresi kopyala', close: 'Pencereyi kapat', cancel: 'İptal', reset: 'Varsayılana dön', save: 'Kaydet ve uygula' },
+                status: { unverified: 'Bağlantı durumu doğrulanmadı' },
+                toast: { idle: 'Sunucu adresi başarıyla güncellendi.', required: 'Sunucu adresi boş bırakılamaz.', invalid: 'http:// veya https:// ile başlayan geçerli bir sunucu adresi girin.', storage: 'Adres kaydedilemedi. Tarayıcı depolama iznini kontrol edin.', saved: 'Destek sunucusu güncellendi: {url}', reset: 'Sunucu adresi varsayılana döndürüldü.', copied: 'Sunucu adresi panoya kopyalandı.', copyFailed: 'Kopyalama işlemi başarısız oldu.' },
+                validation: { required: 'Sunucu adresi boş bırakılamaz.', invalidUrl: 'http:// veya https:// ile başlayan geçerli bir sunucu adresi girin.' }
             },
             en: {
-                documentTitle: 'MFW Hub • Çabasan Systems', homeLabel: 'Çabasan MFW Hub home', languageLabel: 'Language selection', headerStatus: 'MFW HUB READY', navLabel: 'Scene navigation', sceneLabel: 'MFW Hub system architecture', liveSystem: 'LIVE SYSTEM',
+                documentTitle: 'MFW Hub • Çabasan Systems', homeLabel: 'Çabasan MFW Hub home', logoAlt: 'Çabasan logo', languageLabel: 'Language selection', headerStatus: 'MFW HUB READY', navLabel: 'Scene navigation', sceneLabel: 'MFW Hub system architecture', liveSystem: 'LIVE SYSTEM',
                 stageNames: ['CORE','INTERVIEWS','ÇABASTAJ','GLPI TICKET','CONTROL CENTER'],
-                sceneKickers: ['MFW / OPERATIONAL ECOSYSTEM','PROJECT 01 / PEOPLE & TALENT','PROJECT 02 / TALENT DEVELOPMENT','PROJECT 03 / FACTORY SERVICE DESK','MFW HUB / CONTROL CENTER'],
-                sceneTitles: ['Paperless factory.<br>Zero delays.','Paperless<br>hiring decisions.','Young talent,<br>one path to growth.','No more forgotten tasks.<br>Log it in one click.','One center.<br>Three live systems.'],
+                sceneKickers: ['MFW / OPERATIONAL ECOSYSTEM','PROJECT 01 / PEOPLE & TALENT','PROJECT 02 / TALENT DEVELOPMENT','PROJECT 03 / FACTORY SERVICE DESK','MFW HUB / MODULE ACCESS'],
+                sceneTitles: ['Paperless factory.<br>Zero delays.','Paperless<br>hiring decisions.','Young talent,<br>one path to growth.','No more forgotten tasks.<br>Log it in one click.','One center.<br>Direct access to three modules.'],
                 watermark: 'PEOPLE · TALENT · OPERATIONS', heroTitle: 'Çabasan MFW Hub', heroSub: 'People · talent · operations / one digital center', explore: 'SCROLL TO EXPLORE',
                 satellites: [['01 / PEOPLE','INTERVIEWS'],['02 / TALENT','ÇABASTAJ'],['03 / OPERATIONS','GLPI SERVICE DESK']],
                 systems: {
@@ -777,20 +805,21 @@
                     glpi: { title: 'SUPPORT NETWORK', steps: ['01 / REQUEST','02 / SLA','03 / TEAM','04 / RESOLUTION'], nodes: ['REQUEST','PRIORITY','TEAM','RESOLVED'] }
                 },
                 projects: {
-                    hiring: { code: 'PROJECT 01 / PEOPLE & TALENT', title: 'Paperless<br><span>hiring decisions.</span>', text: 'From candidate application through HR, team lead and manager approvals, every step is traceable in one digital workflow.', noteLead: '0%', note: 'NO PAPER · STANDARD SCORING · ROLE-BASED APPROVAL', cta: 'OPEN INTERVIEW PORTAL', layers: [['LAYER 01 / DIGITAL WORKFLOW','One record from application to decision','CVs and forms stay in a single digital candidate file.'],['LAYER 02 / DECISION HIERARCHY','HR → Lead → Manager → HR','Reasoned decisions move through a role-based approval chain.'],['LAYER 03 / CANDIDATE EXPERIENCE','Criteria, interview, status','Consistent evaluation and permission-based notifications.'],['LAYER 04 / SECURITY','RBAC · reCAPTCHA · data lifecycle','The 730-day proposal must be confirmed against policy and legal requirements.']] },
+                    hiring: { code: 'PROJECT 01 / PEOPLE & TALENT', title: 'Paperless<br><span>hiring decisions.</span>', text: 'From candidate application through HR, team lead and manager approvals, every step is traceable in one digital workflow.', noteLead: '0%', note: 'NO PAPER · STANDARD SCORING · ROLE-BASED APPROVAL', cta: 'OPEN INTERVIEW PORTAL', layers: [['LAYER 01 / DIGITAL WORKFLOW','One record from application to decision','CVs and forms stay in a single digital candidate file.'],['LAYER 02 / DECISION HIERARCHY','HR → Lead → Manager → HR','Reasoned decisions move through a role-based approval chain.'],['LAYER 03 / CANDIDATE EXPERIENCE','Criteria, interview, status','Consistent evaluation and permission-based notifications.'],['LAYER 04 / SECURITY','RBAC · reCAPTCHA · data lifecycle','Access and retention periods follow organizational policy.']] },
                     intern: { code: 'PROJECT 02 / INTERN DEVELOPMENT', title: 'Take the internship experience<br><span>into the future with technology.</span>', text: 'A secure digital portal for Çabasan Textile interns that brings onboarding, daily learning records and feedback into one workplace experience.', noteLead: '3 STEPS', note: 'START · LEARN · GROW', cta: 'OPEN ÇABASTAJ PORTAL', layers: [['LAYER 01 / DIGITAL ONBOARDING','A path for growth','Internship setup, factory introduction and onboarding guides.'],['LAYER 02 / LEARNING & FEEDBACK','Internship journals','Record daily learning and follow supervisor feedback.'],['LAYER 03 / SECURE ACCESS','Code verification and authorization','Controlled intern access with approved one-time codes.']] },
                     glpi: { code: 'PROJECT 03 / FACTORY SERVICE DESK', title: 'No more forgotten tasks.<br><span>Log it in one click.</span>', text: 'Track maintenance, HR, accounting, planning, marketing, IT and security requests in one place.', noteLead: 'GLPI', note: 'PRIORITY · SLA · END-TO-END TRACEABILITY', cta: 'SET SERVER / IP ADDRESS', layers: [['LAYER 01 / REQUEST NETWORK','Departments in one flow','From machine maintenance to IT support and security.'],['LAYER 02 / SLA & TELEMETRY','Owner · stage · response','Parts, response and resolution steps stay on record.'],['LAYER 03 / MANAGEMENT REPORTING','Critical-line priority','See recurring issues and root causes.']] }
                 },
                 modules: [
-                    { aria: 'Interview Management System', meta: 'MODULE / 01', badge: '● CLOUD', preview: ['TALENT DESK','PIPELINE STATUS'], kpis: [['CANDIDATE','APPLICATION'],['HR','SCREENING'],['APPROVAL','OUTCOME']], rows: [['Technical interview','TEAM LEAD'],['Final review','HR']], title: 'Interview Management System', text: 'Centralized candidate evaluation and HR workflows.', action: 'ENTER SYSTEM' },
-                    { aria: 'Çabastaj Portal', meta: 'MODULE / 02', badge: '● CLOUD', preview: ['ÇABAStaj / INTERN PORTAL','SECURE SESSION'], day: ['TODAY','Internship log','Learn · observe · contribute'], role: 'ROLE-BASED ACCESS', title: 'Çabastaj Portal', text: 'Onboarding, internship journals, feedback and one-time intern codes.', action: 'HTML · CSS · JS · SUPABASE · RLS' },
+                    { aria: 'Interview Management System', meta: 'MODULE / 01', badge: '○ CLOUD · NOT CHECKED', preview: ['TALENT DESK','PIPELINE STATUS'], kpis: [['CANDIDATE','APPLICATION'],['HR','SCREENING'],['APPROVAL','OUTCOME']], rows: [['Technical interview','TEAM LEAD'],['Final review','HR']], title: 'Interview Management System', text: 'Centralized candidate evaluation and HR workflows.', action: 'ENTER SYSTEM' },
+                    { aria: 'ÇabaStaj Portal', meta: 'MODULE / 02', badge: '○ CLOUD · NOT CHECKED', preview: ['ÇABAStaj / INTERN PORTAL','SECURE SESSION'], day: ['TODAY','Internship log','Learn · observe · contribute'], role: 'ROLE-BASED ACCESS', title: 'ÇabaStaj Portal', text: 'Onboarding, internship journals, feedback and one-time intern codes.', action: 'OPEN PORTAL' },
                     { aria: 'GLPI IT Support System', meta: 'MODULE / 03', settings: 'IP / PORT SETTINGS', preview: ['SUPPORT CENTER','LOCAL NETWORK'], kpis: [['OPEN','REQUESTS'],['ASSIGNED','OWNER'],['CRITICAL','PRIORITY']], rows: [['Machine maintenance / fault','PRIORITY'],['IT / access','REQUEST']], title: 'GLPI & IT Support', text: 'Factory IT support and incident tracking.' }
                 ],
                 bottomLeft: 'SCROLL TO EXPLORE / 2026', bottomRight: 'DESIGNED & ENGINEERED BY / MELIHFORWIN', ticketEntry: 'Open support system',
                 footerLead: '© 2026', footerCompany: 'Çabasan', footerCredit: 'Designed & engineered by', footerStatus: 'MFW Hub page ready',
-                modal: { title: 'Local Server Connection', subtitle: 'IT Support / GLPI Intranet Address', description: 'Enter the support server IP address or localhost on the factory network. The saved address is stored in this browser.', urlLabel: 'Server URL', placeholder: 'http://192.168.1.x/glpi', copyTitle: 'Copy address', close: 'Close dialog', cancel: 'Cancel', save: 'Save and apply' },
-                toast: { idle: 'Server address updated successfully.', invalid: 'Enter a valid HTTP(S) server address.', storage: 'Address could not be saved. Check browser storage permissions.', saved: 'Support server updated: {url}', copied: 'Server address copied to clipboard.', copyFailed: 'Could not copy the address.' },
-                validation: { invalidUrl: 'Enter a valid address using HTTP or HTTPS.' }
+                modal: { title: 'Local Server Connection', subtitle: 'IT Support / GLPI Intranet Address', description: 'Enter the support server IP address or localhost on the factory network. The saved address is stored in this browser.', networkNotice: 'Local IP addresses require the factory network. localhost refers only to this device. This page cannot verify reachability; connecting from the HTTPS hub to an HTTP server is unencrypted and may show a security warning.', urlLabel: 'Server URL', placeholder: 'http://192.168.1.x/glpi', copyTitle: 'Copy address', close: 'Close dialog', cancel: 'Cancel', reset: 'Reset to default', save: 'Save and apply' },
+                status: { unverified: 'Connection status not verified' },
+                toast: { idle: 'Server address updated successfully.', required: 'The server address cannot be empty.', invalid: 'Enter a valid server address beginning with http:// or https://.', storage: 'Address could not be saved. Check browser storage permissions.', saved: 'Support server updated: {url}', reset: 'Server address reset to the default.', copied: 'Server address copied to clipboard.', copyFailed: 'Could not copy the address.' },
+                validation: { required: 'The server address cannot be empty.', invalidUrl: 'Enter a valid server address beginning with http:// or https://.' }
             }
         };
 
@@ -831,6 +860,7 @@
             document.documentElement.lang = activeLanguage;
             document.title = copy.documentTitle;
             document.querySelector('.hub-header a[aria-label]')?.setAttribute('aria-label', copy.homeLabel);
+            document.querySelector('.brand-mark')?.setAttribute('alt', copy.logoAlt);
             document.querySelector('.language-switch')?.setAttribute('aria-label', copy.languageLabel);
             document.querySelector('.side-nav')?.setAttribute('aria-label', copy.navLabel);
             document.getElementById('sceneStage')?.setAttribute('aria-label', copy.sceneLabel);
@@ -888,7 +918,11 @@
                 }
                 setElementText(card.querySelector('h2'), module.title);
                 setElementText(card.querySelector('h2')?.nextElementSibling, module.text);
-                if (module.action) setElementText(card.querySelector('.module-open span'), module.action);
+                if (module.action) {
+                    const moduleLink = card.querySelector('.module-open');
+                    setElementText(moduleLink?.querySelector('span'), module.action);
+                    moduleLink?.setAttribute('aria-label', `${module.title} - ${module.action}`);
+                }
             });
 
             const navStage = Number(document.getElementById('stageNumber').textContent) || 0;
@@ -916,18 +950,20 @@
             setElementText(document.querySelector('footer .text-xs.font-mono.text-slate-300'), copy.footerStatus);
             setElementText(document.getElementById('bottomScrollLabel'), copy.bottomLeft);
             setElementText(document.getElementById('bottomCreditsLabel'), copy.bottomRight);
-            setElementText(document.getElementById('ticketCtaLink'), copy.ticketEntry);
+            document.getElementById('ticketCtaLink')?.setAttribute('aria-label', `${copy.modules[2].title} - ${copy.ticketEntry}`);
 
             setElementText(document.getElementById('serverConfigTitle'), copy.modal.title);
             setElementText(document.querySelector('#serverConfigModal h3 + p'), copy.modal.subtitle);
             setElementText(document.getElementById('serverConfigDescription'), copy.modal.description);
             setElementText(document.querySelector('label[for="serverUrlInput"]'), copy.modal.urlLabel);
             document.getElementById('serverUrlInput').placeholder = copy.modal.placeholder;
+            setElementText(document.getElementById('ticketNetworkNotice'), copy.modal.networkNotice);
+            setElementText(document.getElementById('serverConfigCancel'), copy.modal.cancel);
+            setElementText(document.getElementById('serverConfigReset'), copy.modal.reset);
+            setElementText(document.getElementById('serverConfigSave'), copy.modal.save);
+            setElementText(document.getElementById('ticketStatusLabel'), copy.status.unverified);
             document.querySelector('#serverConfigModal button[aria-label]')?.setAttribute('aria-label', copy.modal.close);
             document.querySelector('#serverConfigModal button[title]')?.setAttribute('title', copy.modal.copyTitle);
-            const modalButtons = document.querySelectorAll('#serverConfigModal form button');
-            setElementText(modalButtons[1], copy.modal.cancel);
-            setElementText(modalButtons[2], copy.modal.save);
             setElementText(document.getElementById('toastMessage'), copy.toast.idle);
 
             document.querySelectorAll('.side-nav button').forEach((button, index) => {
@@ -976,13 +1012,6 @@
                     }
                 });
                 card.addEventListener('pointerleave', () => gsap.to(card, { rotateX: 0, rotateY: 0, duration: .5, ease: 'power3.out' }));
-                card.addEventListener('keydown', (event) => {
-                    if (event.target !== card) return;
-                    if (event.key === 'Enter' || event.key === ' ') {
-                        event.preventDefault();
-                        card.click();
-                    }
-                });
             });
         }
 
@@ -1640,12 +1669,6 @@
             updateSceneStatus(0);
         }
 
-        // 2. Portal Yönlendirme Fonksiyonları
-        function openPortal(url, event) {
-            if (event) event.preventDefault();
-            window.open(url, '_blank', 'noopener,noreferrer');
-        }
-
         function getSavedTicketUrl() {
             try {
                 return normalizeTicketUrl(localStorage.getItem(STORAGE_KEY)) || DEFAULT_TICKET_URL;
@@ -1656,9 +1679,9 @@
 
         function normalizeTicketUrl(value) {
             if (!value) return null;
-            const candidate = /^https?:\/\//i.test(value) ? value : `http://${value}`;
+            if (!/^https?:\/\//i.test(value)) return null;
             try {
-                const url = new URL(candidate);
+                const url = new URL(value);
                 if (!['http:', 'https:'].includes(url.protocol) || !url.hostname || url.username || url.password) return null;
                 return url.href;
             } catch (e) {
@@ -1676,12 +1699,7 @@
             const ctaLink = document.getElementById('ticketCtaLink');
             if (badge) badge.textContent = url;
             if (ctaLink) ctaLink.href = url;
-        }
-
-        function openTicketSystem(event) {
-            if (event) event.preventDefault();
-            const targetUrl = getSavedTicketUrl();
-            window.open(targetUrl, '_blank', 'noopener,noreferrer');
+            setElementText(document.getElementById('ticketStatusLabel'), translations[activeLanguage].status.unverified);
         }
 
         // 3. Yerel Sunucu Yapılandırma Modalı Yönetimi
@@ -1699,6 +1717,7 @@
                 modalReturnFocus = document.activeElement;
             }
             urlInput.value = getSavedTicketUrl();
+            urlInput.setCustomValidity('');
             modal.classList.remove('hidden');
             modal.classList.add('flex');
             setTimeout(() => urlInput.focus(), 50);
@@ -1741,16 +1760,39 @@
 
         function setPresetUrl(preset) {
             urlInput.value = preset;
+            urlInput.setCustomValidity('');
             urlInput.focus();
+        }
+
+        function resetServerUrl() {
+            try {
+                localStorage.setItem(STORAGE_KEY, DEFAULT_TICKET_URL);
+            } catch (e) {
+                showToast('Sunucu adresi kaydedilemedi. Tarayıcı depolama iznini kontrol edin.');
+                return;
+            }
+            urlInput.value = DEFAULT_TICKET_URL;
+            urlInput.setCustomValidity('');
+            updateTicketUI(DEFAULT_TICKET_URL);
+            closeServerModal();
+            showToast('Sunucu adresi varsayılana döndürüldü.');
         }
 
         function saveServerUrl(event) {
             event.preventDefault();
-            const rawUrl = normalizeTicketUrl(urlInput.value.trim());
-            if (!rawUrl) {
-                urlInput.setCustomValidity(translations[activeLanguage].validation.invalidUrl);
+            const copy = translations[activeLanguage];
+            const value = urlInput.value.trim();
+            if (!value) {
+                urlInput.setCustomValidity(copy.validation.required);
                 urlInput.reportValidity();
-                showToast('Geçerli bir HTTP(S) sunucu adresi girin.');
+                showToast(copy.toast.required);
+                return;
+            }
+            const rawUrl = normalizeTicketUrl(value);
+            if (!rawUrl) {
+                urlInput.setCustomValidity(copy.validation.invalidUrl);
+                urlInput.reportValidity();
+                showToast(copy.toast.invalid);
                 return;
             }
             urlInput.setCustomValidity('');
@@ -1792,8 +1834,8 @@
             const copy = translations[activeLanguage].toast;
             const messages = {
                 'Sunucu adresi başarıyla güncellendi.': copy.idle,
-                'Geçerli bir HTTP(S) sunucu adresi girin.': copy.invalid,
                 'Sunucu adresi kaydedilemedi. Tarayıcı depolama iznini kontrol edin.': copy.storage,
+                'Sunucu adresi varsayılana döndürüldü.': copy.reset,
                 'Sunucu adresi panoya kopyalandı.': copy.copied,
                 'Kopyalama işlemi başarısız oldu.': copy.copyFailed
             };
