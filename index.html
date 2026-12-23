@@ -548,7 +548,9 @@
                 <h1 class="hero-title">Çabasan <span class="text-cyan-200">MFW Hub</span></h1>
                 <p class="hero-sub">İnsan · yetenek · operasyon / tek dijital merkez</p>
                 <div class="hero-video-wrap" id="heroVideoWrap">
-                    <video id="heroVideo" class="hero-video" muted playsinline webkit-playsinline preload="metadata" src="PixVerse_V6_Transition_540P_Static_lockedoff_c.mp4"></video>
+                    <video id="heroVideo" class="hero-video" muted playsinline webkit-playsinline preload="metadata">
+                        <source src="PixVerse_V6_Transition_540P_Static_lockedoff_c.mp4?v=20261223" type="video/mp4">
+                    </video>
                     <div class="hero-video-vignette"></div>
                 </div>
                 <div class="scroll-cue"><span class="wheel"></span> KEŞFETMEK İÇİN KAYDIRIN</div>
@@ -1348,7 +1350,14 @@
                 if (document.hidden && symVideo && !symVideo.paused) symVideo.pause();
             });
 
+            let heroVideoRetryDone = false;
             symVideo?.addEventListener('error', () => {
+                if (!heroVideoRetryDone) {
+                    heroVideoRetryDone = true;
+                    symVideo.src = 'PixVerse_V6_Transition_540P_Static_lockedoff_c.mp4?v=20261223-retry';
+                    symVideo.load();
+                    return;
+                }
                 if (symScene) {
                     gsap.set(symScene, { autoAlpha: 0 });
                 }
@@ -1381,7 +1390,7 @@
 
             if (!isMobileVideoMode) {
                 mobileVideoToggle?.addEventListener('click', event => {
-                    event.preventEvent();
+                    event.preventDefault();
                     event.stopPropagation();
                     toggleHeroVideo();
                 });
